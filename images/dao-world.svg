@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-label="天道修仙录正在同步数据">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101F30"/><stop offset="1" stop-color="#07111B"/></linearGradient><radialGradient id="moon"><stop stop-color="#F4E6BD" stop-opacity=".9"/><stop offset="1" stop-color="#D8C18A" stop-opacity="0"/></radialGradient><linearGradient id="gold"><stop stop-color="#8D6D3F"/><stop offset=".5" stop-color="#F1D99B"/><stop offset="1" stop-color="#A7834E"/></linearGradient></defs>
+<rect width="1000" height="500" fill="url(#bg)"/><path d="M0 0H1000V12H0Z" fill="url(#gold)"/>
+<g fill="#F4DFAE" opacity=".6"><circle cx="110" cy="65" r="2"/><circle cx="245" cy="120" r="1.5"/><circle cx="530" cy="75" r="1.4"/><circle cx="680" cy="140" r="1.8"/><circle cx="910" cy="70" r="1.5"/></g>
+<circle cx="820" cy="150" r="120" fill="url(#moon)"/><circle cx="820" cy="150" r="43" fill="#E7D9B6" opacity=".82"/>
+<path d="M0 370L120 270 220 350 340 220 455 350 570 250 690 360 820 230 920 340 1000 280V500H0Z" fill="#14283A"/><path d="M0 420L130 340 260 415 400 310 520 415 660 330 800 420 930 330 1000 370V500H0Z" fill="#0B1B29"/>
+<g transform="translate(720 270)" fill="none" stroke="#D8BD7C" stroke-width="2" opacity=".7"><path d="M0 42C25 0 80 -12 112 14C138 35 127 75 96 82C67 89 43 66 54 44C62 27 84 26 94 40M-5 58Q-38 92 -65 75Q-37 72 -35 45M95 16L120 -18 122 24M72 20L51 -12 58 34"/></g>
+<text x="70" y="82" fill="#D8B66F" font-family="sans-serif" font-size="12" letter-spacing="4">THE DAO CULTIVATION CHRONICLES</text>
+<text x="70" y="160" fill="#F3EBD9" font-family="sans-serif" font-size="42" font-weight="700">天 道 修 仙 录</text>
+<text x="72" y="205" fill="#E7D9B6" font-family="sans-serif" font-size="20">天道正在推演 · 真实修行数据即将显现</text>
+<text x="72" y="245" fill="#AAB7C0" font-family="sans-serif" font-size="13">代码求道 · 开源证道 · 每日更新</text>
+<path d="M72 285H480" stroke="#B99A61" stroke-opacity=".45"/><text x="72" y="325" fill="#CDB77E" font-family="sans-serif" font-size="12" letter-spacing="2">WAITING FOR FIRST RENDER</text>
+</svg>
