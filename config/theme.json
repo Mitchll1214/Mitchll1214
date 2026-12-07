@@ -1,0 +1,8 @@
+{
+  "colors": {
+    "night": "#080F1D", "abyss": "#111F35", "gold": "#D8B66A", "jade": "#58C7C2",
+    "nebula": "#9284CE", "moon": "#E7EDF5", "mist": "#8D9AAF", "tribulation": "#CF6E62"
+  },
+  "width": 900,
+  "fontStack": "Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif"
+}

@@ -1,0 +1,16 @@
+{
+  "formulaVersion": "2.0.0",
+  "weights": { "development": 0.30, "consistency": 0.20, "creation": 0.20, "influence": 0.15, "collaboration": 0.15 },
+  "realms": [
+    {"id":"qi-refining","name":"炼气境","threshold":0},
+    {"id":"foundation","name":"筑基境","threshold":1000},
+    {"id":"gold-core","name":"金丹境","threshold":3000},
+    {"id":"nascent-soul","name":"元婴境","threshold":7000},
+    {"id":"spirit-transformation","name":"化神境","threshold":15000},
+    {"id":"void-refinement","name":"炼虚境","threshold":30000},
+    {"id":"body-integration","name":"合体境","threshold":55000},
+    {"id":"mahayana","name":"大乘境","threshold":90000},
+    {"id":"tribulation","name":"渡劫境","threshold":150000}
+  ],
+  "stages": ["初期","中期","后期","圆满","巩固","突破","大成","极境","大圆满"]
+}

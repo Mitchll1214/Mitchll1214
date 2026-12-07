@@ -1,71 +1,45 @@
-name: 修仙主页自动更新
-
+name: 天道每日推演
 on:
   schedule:
-    # 每天 08:00 / 12:00 / 15:00 / 17:00 / 22:00 北京时间各更新一次
-    # （GitHub cron 使用 UTC：北京时间 -8 小时）
-    - cron: '0 0 * * *'
-    - cron: '0 4 * * *'
-    - cron: '0 7 * * *'
-    - cron: '0 9 * * *'
-    - cron: '0 14 * * *'
+    - cron: '15 8 * * *' # 16:15 Asia/Shanghai
   workflow_dispatch:
   push:
-    paths:
-      - 'api/**'
-      - 'scripts/**'
-      - 'local/**'
-      - '.github/workflows/update-profile.yml'
-
+    branches: [main]
+    paths: ['src/**','config/**','assets/**','package.json','package-lock.json','.github/workflows/update-profile.yml']
+concurrency:
+  group: tiandao-profile-update
+  cancel-in-progress: false
 permissions:
   contents: write
-
-concurrency:
-  group: update-profile
-  cancel-in-progress: false
-
 jobs:
-  generate:
+  cultivate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - name: 拉取仓库
-        uses: actions/checkout@v5
-
-      - name: 安装 Node.js
-        uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+        with: { persist-credentials: true }
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: 生成全部 SVG 卡片（GitHub 官方 API，零第三方依赖）
-        run: node local/generate.js Mitchll1214
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Collect GitHub data
         env:
-          # 可选但推荐：fine-grained PAT（Contents: Read），用于统计私有库与按北京自然日精确统计提交。
-          # 未配置时自动回退到 GITHUB_TOKEN：只能看到公开仓库 + 当前仓库，私有库数据缺失。
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
-          GITHUB_TOKEN: ${{ github.token }}
-
-      - name: 提交更新
+          GITHUB_LOGIN: ${{ github.repository_owner }}
+        run: npm run collect
+      - run: npm run validate
+      - run: npm run cultivate
+      - run: npm run render
+      - run: npm run verify
+      - name: Commit generated profile
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images README.md
-          if git diff --cached --quiet; then
-            echo "无数据变化，跳过提交"
-          else
-            git commit -m "chore: 自动更新修仙档案与灵宠数据"
-            if ! git push; then
-              echo "首次推送失败（远端有并发提交）→ 基于最新 main 重新生成后再提交"
-              git fetch origin
-              git reset --hard origin/main
-              node local/generate.js Mitchll1214
-              git add images README.md
-              if git diff --cached --quiet; then
-                echo "重新生成后与远端一致，无需提交"
-              else
-                git commit -m "chore: 自动更新修仙档案与灵宠数据"
-                git push
-              fi
-            fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md images data/current data/history
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: 天道自动推演'
+            git push
           fi
-        env:
-          GITHUB_TOKEN: ${{ github.token }}

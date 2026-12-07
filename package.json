@@ -1,0 +1,21 @@
+{
+  "name": "tiandao-cultivation-chronicles",
+  "version": "2.0.0",
+  "private": false,
+  "type": "module",
+  "description": "天道修仙录 - A GitHub developer cultivation universe",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "collect": "node src/index.js collect",
+    "cultivate": "node src/index.js cultivate",
+    "render": "node src/index.js render",
+    "validate": "node src/index.js validate",
+    "verify": "node src/index.js verify",
+    "build": "node src/index.js build",
+    "preview": "node local/server.js",
+    "test": "node --test",
+    "build:mock": "node local/mock-data.js && node src/index.js cultivate && node src/index.js render && node src/index.js verify && node local/prepare-preview.js"
+  }
+}

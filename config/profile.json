@@ -1,0 +1,10 @@
+{
+  "login": "Mitchll1214",
+  "daoName": "Mitchll",
+  "title": "代码求道者",
+  "faction": "Open Source Sect",
+  "timezone": "Asia/Shanghai",
+  "featuredRepositories": [],
+  "excludeRepositories": ["Mitchll1214"],
+  "maxFeaturedRepositories": 6
+}
