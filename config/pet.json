@@ -1,0 +1,11 @@
+{
+  "name": "龙仔",
+  "forms": [
+    {"id":"egg","name":"灵兽蛋","threshold":0,"asset":"assets/dragons/dragon-egg.svg"},
+    {"id":"baby","name":"幼年龙仔","threshold":100,"asset":"assets/dragons/baby-dragon.svg"},
+    {"id":"jade","name":"青鳞幼龙","threshold":500,"asset":"assets/dragons/jade-dragon.svg"},
+    {"id":"spirit","name":"灵角神龙","threshold":1500,"asset":"assets/dragons/spirit-dragon.svg"},
+    {"id":"golden","name":"金鳞神龙","threshold":4000,"asset":"assets/dragons/golden-dragon.svg"},
+    {"id":"divine","name":"五爪金龙","threshold":10000,"asset":"assets/dragons/divine-dragon.svg"}
+  ]
+}

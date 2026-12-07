@@ -1,0 +1,10 @@
+[
+  {"id":"first-commit","name":"初入仙途","description":"首次有效贡献","metric":"contributions","threshold":1},
+  {"id":"first-repo","name":"开辟洞府","description":"拥有首个公开仓库","metric":"repositories","threshold":1},
+  {"id":"first-star","name":"初获天道认可","description":"获得首个 Star","metric":"stars","threshold":1},
+  {"id":"streak-7","name":"七日筑基","description":"最长连续修行达到 7 天","metric":"longestStreak","threshold":7},
+  {"id":"streak-30","name":"月度苦修","description":"最长连续修行达到 30 天","metric":"longestStreak","threshold":30},
+  {"id":"first-release","name":"灵宝出世","description":"发布首个 Release","metric":"releases","threshold":1},
+  {"id":"ten-repos","name":"洞府成群","description":"拥有 10 个公开仓库","metric":"repositories","threshold":10},
+  {"id":"hundred-stars","name":"声名远播","description":"累计获得 100 Stars","metric":"stars","threshold":100}
+]

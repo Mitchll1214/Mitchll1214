@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="灵兽蛋">
+ <defs><radialGradient id="a"><stop stop-color="#D8B66A" stop-opacity=".35"/><stop offset="1" stop-color="#111F35" stop-opacity="0"/></radialGradient><linearGradient id="b"><stop stop-color="#E7EDF5"/><stop offset=".5" stop-color="#D8B66A"/><stop offset="1" stop-color="#8D9AAF"/></linearGradient></defs>
+ <ellipse cx="160" cy="110" rx="145" ry="100" fill="url(#a)"/>
+ <path d="M74 145 Q40 111 68 76 Q86 52 117 68 Q134 34 161 56 Q189 37 207 67 Q246 59 257 94 Q274 130 235 151 Q209 170 177 151 Q146 180 112 157 Q91 162 74 145Z" fill="url(#b)" stroke="#F0D99A" stroke-opacity=".7" stroke-width="3"/>
+ <path d="M115 71 Q90 29 79 25 Q83 61 108 88 M191 67 Q213 25 232 27 Q224 62 202 87" fill="none" stroke="#D8B66A" stroke-width="10" stroke-linecap="round"/>
+ <path d="M91 118 Q53 112 43 145 Q77 137 101 146 M221 119 Q267 106 277 138 Q246 137 225 151" fill="none" stroke="#D8B66A" stroke-width="8" stroke-linecap="round"/>
+ <ellipse cx="128" cy="108" rx="7" ry="10" fill="#080F1D"/><ellipse cx="194" cy="108" rx="7" ry="10" fill="#080F1D"/>
+ <path d="M145 132 Q160 142 176 131" fill="none" stroke="#080F1D" stroke-width="4" stroke-linecap="round"/>
+ <path d="M157 153 Q160 183 145 193 M175 151 Q193 178 187 194" fill="none" stroke="#D8B66A" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="160" cy="53" r="5" fill="#F0D99A"/><circle cx="48" cy="72" r="3" fill="#F0D99A"/><circle cx="270" cy="67" r="4" fill="#F0D99A"/>
+</svg>
