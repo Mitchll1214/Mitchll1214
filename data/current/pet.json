@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "pet": {
+    "id": "dragon-001",
+    "name": "龙仔",
+    "level": 3,
+    "stage": "jade",
+    "formName": "青鳞幼龙",
+    "experience": 625,
+    "nextLevelExperience": 1500,
+    "growth": 12.5,
+    "asset": "assets/dragons/jade-dragon.svg",
+    "mood": "cultivating",
+    "unlockedForms": [
+      "egg",
+      "baby",
+      "jade"
+    ]
+  },
+  "meta": {
+    "calculatedAt": "2026-12-07T06:47:30.918Z"
+  }
+}
