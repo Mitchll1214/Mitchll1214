@@ -3,123 +3,80 @@ import { readJson } from '../utils/io.js';
 
 const esc = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
 const fmt = n => Number(n || 0).toLocaleString('en-US');
-const clamp = (n, min, max) => Math.max(min, Math.min(max, Number(n) || 0));
-const colors = ['#D9B66F','#62C7BE','#A995E8','#78A9D5','#D58D72','#A9C7A0'];
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, Number(n) || 0));
+const palette = { gold:'#E9C879', jade:'#79D4C0', blue:'#83B8E8', violet:'#B7A2F5', rose:'#E6A6A0', ink:'#091426', panel:'#101F36', muted:'#A9B7CB', white:'#F4F0E7' };
 
-function text(x,y,value,size=14,fill='#E9E4D8',weight=400,extra='') {
-  return `<text x="${x}" y="${y}" fill="${fill}" font-family="Inter, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="${size}" font-weight="${weight}" ${extra}>${esc(value)}</text>`;
+function base({id,title,kicker,subtitle,height=260,accent=palette.gold,body=''}) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${height}" viewBox="0 0 1000 ${height}" role="img" aria-labelledby="title desc" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <title id="title">${esc(title)}</title><desc id="desc">${esc(subtitle)}</desc>
+  <defs>
+    <linearGradient id="bg-${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14243D"/><stop offset=".55" stop-color="#0B172A"/><stop offset="1" stop-color="#101B31"/></linearGradient>
+    <linearGradient id="accent-${id}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="${accent}" stop-opacity=".35"/><stop offset=".5" stop-color="${accent}"/><stop offset="1" stop-color="${accent}" stop-opacity=".25"/></linearGradient>
+    <radialGradient id="glow-${id}"><stop stop-color="${accent}" stop-opacity=".18"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
+    <pattern id="stars-${id}" width="72" height="58" patternUnits="userSpaceOnUse"><circle cx="8" cy="9" r="1" fill="#F5E8C5" opacity=".42"/><circle cx="49" cy="32" r=".8" fill="#F5E8C5" opacity=".3"/><circle cx="65" cy="7" r=".6" fill="#F5E8C5" opacity=".5"/></pattern>
+  </defs>
+  <rect x="8" y="8" width="984" height="${height-16}" rx="24" fill="url(#bg-${id})" stroke="${accent}" stroke-opacity=".48" stroke-width="1.4"/>
+  <rect x="9" y="9" width="982" height="${height-18}" rx="23" fill="url(#stars-${id})" opacity=".7"/>
+  <circle cx="900" cy="70" r="155" fill="url(#glow-${id})"/>
+  <path d="M28 75 Q110 30 190 75 T350 75" fill="none" stroke="${accent}" stroke-opacity=".15"/>
+  <path d="M28 ${height-35} Q180 ${height-75} 340 ${height-35} T650 ${height-35}" fill="none" stroke="${accent}" stroke-opacity=".12"/>
+  <g transform="translate(38 35)"><circle cx="15" cy="15" r="14" fill="${accent}" fill-opacity=".13" stroke="${accent}" stroke-opacity=".65"/><text x="15" y="19" text-anchor="middle" font-size="9" font-weight="700" fill="${accent}">${({identity:"01",realm:"02",spirit:"03",roots:"04",constellation:"05",realms:"06",merit:"07",chronicle:"08"})[id] || "✦"}</text><text x="42" y="12" fill="${accent}" font-size="11" letter-spacing="3">${esc(kicker)}</text><text x="42" y="42" fill="${palette.white}" font-size="26" font-weight="700">${esc(title)}</text><text x="42" y="64" fill="${palette.muted}" font-size="12">${esc(subtitle)}</text></g>
+  <path d="M38 116 H962" stroke="${accent}" stroke-opacity=".26"/><path d="M38 116 H220" stroke="url(#accent-${id})" stroke-width="2"/>
+  ${body}
+  <text x="960" y="${height-23}" text-anchor="end" fill="${palette.muted}" opacity=".52" font-size="9" letter-spacing="2">TIAN DAO · ${esc(id.toUpperCase())}</text>
+  </svg>`;
 }
-function line(x1,y1,x2,y2,opacity=.25) { return `<path d="M${x1} ${y1}H${x2}" stroke="#C9AE78" stroke-opacity="${opacity}"/>`; }
-function starfield() {
-  let out='';
-  for(let i=0;i<72;i++) { const x=(i*137+41)%1000, y=(i*83+29)%650, r=i%9===0?1.8:.8; out+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#F4DFAE" opacity="${i%4===0?.8:.35}"/>`; }
-  return out;
-}
-function mountains() {
-  return `<path d="M0 430L95 335 150 385 250 260 340 370 430 285 525 390 625 250 730 365 820 285 920 375 1000 310V650H0Z" fill="#14283A"/><path d="M0 470L120 390 215 455 330 345 430 440 550 350 650 455 770 360 900 450 1000 390V650H0Z" fill="#0D1D2D"/><path d="M0 520Q180 470 330 515T650 500T1000 510V650H0Z" fill="#091522"/>`;
-}
-function dragon() {
-  return `<g transform="translate(745 275)" opacity=".95"><path d="M-5 52C20 5 78 -15 116 13C137 28 140 58 118 72C96 87 64 70 58 50C52 33 70 19 88 26C103 32 101 48 90 54C115 49 133 29 125 7C154 22 168 53 153 80C139 107 103 115 72 100C42 85 25 101 6 121C17 88 2 79 -20 86C-7 74 -8 62 -5 52Z" fill="#C7A45E" fill-opacity=".13" stroke="#D8BD7C" stroke-opacity=".72" stroke-width="2"/><path d="M85 27L110 -8 113 34M67 31L47 -5 55 43M120 63Q153 75 168 56" fill="none" stroke="#D8BD7C" stroke-width="2"/><circle cx="108" cy="43" r="2.8" fill="#F5D995"/><path d="M-18 87Q-52 118 -77 103Q-52 97 -46 77" fill="none" stroke="#D8BD7C" stroke-width="2"/></g>`;
-}
-function sectionTitle(x,y,kicker,title) {
-  return `${text(x,y,kicker,10,'#C5A96D',600,'letter-spacing="3"')}${text(x,y+29,title,22,'#F1E8D5',700)}${line(x,y+43,x+900,.3)}`;
+
+function metric(x,y,label,value,color=palette.gold,sub='') {
+ return `<g><text x="${x}" y="${y}" fill="${palette.muted}" font-size="12" letter-spacing="1.5">${esc(label)}</text><text x="${x}" y="${y+38}" fill="${color}" font-size="30" font-weight="700">${esc(value)}</text>${sub?`<text x="${x}" y="${y+59}" fill="${palette.muted}" font-size="11">${esc(sub)}</text>`:''}</g>`;
 }
 
 export async function renderAll() {
-  const g=await readJson('data/current/github.json');
-  const c=await readJson('data/current/cultivation.json');
-  const p=await readJson('data/current/pet.json');
-  const a=await readJson('data/current/achievements.json',{unlocked:[],total:0,unlockedCount:0});
-  await fs.mkdir('images',{recursive:true});
+ const g=await readJson('data/current/github.json'), c=await readJson('data/current/cultivation.json'), p=await readJson('data/current/pet.json'), a=await readJson('data/current/achievements.json',{unlocked:[],total:0,unlockedCount:0});
+ await fs.mkdir('images',{recursive:true});
+ const account=g.account||{}, repos=g.repositories||{}, activity=g.activity||{}, cultivation=c.cultivation||{}, milestones=c.milestones||{}, pet=p.pet||{};
 
-  const login=g.account.login || 'Cultivator';
-  const displayName=g.account.name || login;
-  const realm=c.cultivation.realmName || '炼气境';
-  const stage=c.cultivation.stage || '初期';
-  const progress=clamp(c.cultivation.progress,0,100);
-  const petName=p.pet?.name || '龙仔';
-  const petForm=p.pet?.formName || '灵兽初醒';
-  const petGrowth=clamp(p.pet?.growth,0,100);
-  const repos=[...(g.repositories.items||[])].sort((x,y)=>y.stars-x.stars).slice(0,5);
-  const langs=(g.languages||[]).slice(0,6);
-  const unlocked=(a.unlocked||[]).slice(0,6);
-  const daily=g.activity.contributions.daily||[];
-  const heat=daily.slice(-364);
-  const totalContrib=g.activity.contributions.total||0;
-  const activeDays=c.milestones.activeDays||0;
-  const streak=c.milestones.longestStreak||0;
-  const projectStartY=965;
-  const projectsEndY=projectStartY+Math.max(1,repos.length)*45;
-  const languageTitleY=projectsEndY+76;
-  const languageStartY=languageTitleY+48;
-  const languagesEndY=languageStartY+Math.max(1,langs.length)*25;
-  const achievementTitleY=languagesEndY+76;
-  const achievementStartY=achievementTitleY+78;
-  const achievementRowsCount=Math.max(1,Math.ceil(unlocked.length/3));
-  const footerY=achievementStartY+achievementRowsCount*66+38;
-  const canvasHeight=footerY+38;
-  const repoRows=repos.map((r,i)=>{
-    const y=projectStartY+i*45;
-    const desc=(r.description||'此洞府尚未留下简介').replace(/\s+/g,' ').slice(0,52);
-    return `<g>${text(72,y,r.name,15,'#F1E8D5',600)}${text(72,y+20,desc,10,'#A6B0B9',400)}${text(840,y+5,`✦ ${fmt(r.stars)}`,12,'#D8B66F',600,'text-anchor="end"')}${text(925,y+5,r.primaryLanguage||'CODE',10,'#78BDB5',500,'text-anchor="end"')}${line(72,y+31,928,.13)}</g>`;
-  }).join('');
-  const langRows=langs.map((l,i)=>{
-    const y=languageStartY+i*25, w=clamp(l.percentage,0,100)*3.6;
-    return `${text(72,y,l.name,11,'#DCE1DF',500)}<rect x="235" y="${y-10}" width="360" height="5" rx="2.5" fill="#253544"/><rect x="235" y="${y-10}" width="${w}" height="5" rx="2.5" fill="${colors[i%colors.length]}"/>${text(625,y,`${Number(l.percentage||0).toFixed(1)}%`,10,'#B8C1C7',400)}`;
-  }).join('');
-  const achievementNodes=unlocked.map((v,i)=>{
-    const x=72+(i%3)*292, y=achievementStartY+Math.floor(i/3)*66;
-    return `<g><path d="M${x} ${y-18}l10 -10 10 10v24l-10 10-10-10Z" fill="#D8B66F" fill-opacity=".12" stroke="#C9A96A" stroke-opacity=".8"/>${text(x+29,y-1,v.name,12,'#E9D8AA',600)}${text(x+29,y+17,(v.description||'已达成').slice(0,23),9,'#9FAAB4',400)}</g>`;
-  }).join('') || text(72,1520,'道途漫漫，首枚天道印记正在等待你。',12,'#9FAAB4');
+ // 01 · Identity: an editorial dossier rather than another generic card.
+ const profileBody=`<g transform="translate(52 145)">${metric(0,0,'修行者 / CULTIVATOR',account.name||account.login||'匿名修士',palette.gold,`道号：${account.login||'未知'} · ${cultivation.realmName||'初入仙途'}`)}${metric(330,0,'开源星辉 / STARS',fmt(repos.stars),palette.jade,'累计获得的公开 Star')}${metric(590,0,'洞府 / REPOSITORIES',fmt(repos.total),palette.violet,'公开仓库总数')}</g><g transform="translate(52 238)"><text fill="${palette.muted}" font-size="11">以代码修道 · 以开源证道 · 以时间渡劫</text><text x="890" text-anchor="end" fill="${palette.gold}" font-size="11">道场已连接 · 数据源 GitHub</text></g>`;
+ await fs.writeFile('images/profile.svg',base({id:'identity',title:'修行者档案',kicker:'01 · IDENTITY DOSSIER',subtitle:'个人道场 / 开源履历 / 天道记录',height:325,accent:palette.gold,body:profileBody}));
 
-  const heatCells=heat.map((d,i)=>{
-    const col=i%52,row=Math.floor(i/52), level=clamp(d.count,0,12);
-    const opacity=level===0?.12:Math.min(.95,.24+level*.065);
-    const fill=level===0?'#60717C':level<3?'#477F7C':level<6?'#68B9A8':level<9?'#B5C77B':'#E4CB85';
-    return `<rect x="${72+col*16}" y="${690+row*16}" width="10" height="10" rx="2" fill="${fill}" opacity="${opacity}"/>`;
-  }).join('');
+ // 02 · Realm: meditating cultivator is a separate hero art in README; this panel carries live realm data.
+ const progress=clamp(cultivation.progress,0,100), barW=840*progress/100;
+ const realmBody=`<g transform="translate(58 148)"><text fill="${palette.gold}" font-size="14" letter-spacing="2">CURRENT REALM</text><text y="54" fill="${palette.white}" font-size="38" font-weight="700">${esc(cultivation.realmName||'初入仙途')}</text><text y="82" fill="${palette.jade}" font-size="18">${esc(cultivation.stage||'炼气初期')} · 第 ${esc(cultivation.level||1)} 重</text><text x="835" y="12" text-anchor="end" fill="${palette.muted}" font-size="12">修为境界进度</text><text x="835" y="57" text-anchor="end" fill="${palette.gold}" font-size="36" font-weight="700">${progress.toFixed(1)}%</text><rect x="0" y="112" width="840" height="15" rx="7.5" fill="#263852"/><rect x="0" y="112" width="${barW}" height="15" rx="7.5" fill="url(#accent-realm)"/><circle cx="${barW}" cy="119.5" r="9" fill="${palette.gold}" stroke="#FFF0C6" stroke-width="2"/><text y="157" fill="${palette.muted}" font-size="12">${fmt(cultivation.experience)} EXP</text><text x="840" y="157" text-anchor="end" fill="${palette.muted}" font-size="12">下一境界目标 ${fmt(cultivation.nextLevelExperience)} EXP</text></g>`;
+ await fs.writeFile('images/realm.svg',base({id:'realm',title:'境界 · 修行者当前道行',kicker:'02 · CULTIVATION REALM',subtitle:'境界随真实贡献成长，修为进度每日推演',height:345,accent:palette.gold,body:realmBody}));
 
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${canvasHeight}" viewBox="0 0 1000 ${canvasHeight}" role="img" aria-label="${esc(displayName)}的天道修仙录">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#101F30"/><stop offset=".52" stop-color="#0A1725"/><stop offset="1" stop-color="#07111B"/></linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8D6D3F"/><stop offset=".48" stop-color="#F1D99B"/><stop offset="1" stop-color="#A7834E"/></linearGradient>
-    <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A5D8C4"/><stop offset="1" stop-color="#3B8E83"/></linearGradient>
-    <radialGradient id="moon"><stop stop-color="#F4E6BD" stop-opacity=".95"/><stop offset=".7" stop-color="#D8C18A" stop-opacity=".22"/><stop offset="1" stop-color="#D8C18A" stop-opacity="0"/></radialGradient>
-    <filter id="glow"><feGaussianBlur stdDeviation="14"/></filter>
-    <pattern id="grain" width="90" height="90" patternUnits="userSpaceOnUse"><circle cx="8" cy="12" r=".7" fill="#DCC99B" opacity=".16"/><circle cx="58" cy="61" r=".6" fill="#DCC99B" opacity=".12"/></pattern>
-  </defs>
-  <rect width="1000" height="${canvasHeight}" fill="url(#sky)"/><rect width="1000" height="${canvasHeight}" fill="url(#grain)"/>
-  ${starfield()}
-  <circle cx="835" cy="172" r="120" fill="url(#moon)"/><circle cx="835" cy="172" r="48" fill="#E7D9B6" opacity=".82"/>
-  <path d="M0 0H1000V20H0Z" fill="url(#gold)" opacity=".85"/>
-  ${text(72,75,'THE DAO CULTIVATION CHRONICLES',11,'#D8B66F',600,'letter-spacing="4"')}
-  ${text(72,143,'天 道 修 仙 录',44,'#F3EBD9',700,'letter-spacing="4"')}
-  ${text(74,177,`${login}  /  ${c.profile?.title||'代码求道者'}  /  ${g.account.followers||0} FOLLOWERS`,11,'#AAB7C0',400,'letter-spacing="1.5"')}
-  ${mountains()}${dragon()}
-  <path d="M0 472Q240 420 500 466T1000 450" fill="none" stroke="#B79A63" stroke-opacity=".3"/>
-  <g transform="translate(72 232)"><path d="M0 0H380L400 20V142H0Z" fill="#0A1722" fill-opacity=".68" stroke="#B99A61" stroke-opacity=".52"/><path d="M14 14H365" stroke="#D7B66D" stroke-opacity=".5"/>${text(24,43,'CURRENT REALM',9,'#C5A96D',600,'letter-spacing="2.5"')}${text(24,84,`${realm} · ${stage}`,26,'#F0DCA9',700)}${text(24,111,`${fmt(c.cultivation.experience)}  CULTIVATION EXP`,11,'#B7C2C8',500)}<rect x="24" y="122" width="330" height="5" rx="2.5" fill="#263746"/><rect x="24" y="122" width="${3.3*progress}" height="5" rx="2.5" fill="url(#gold)"/>${text(355,115,`${progress}%`,9,'#E0C989',500,'text-anchor="end"')}</g>
-  <g transform="translate(540 250)"><circle cx="150" cy="68" r="92" fill="none" stroke="#B99A61" stroke-opacity=".24"/><circle cx="150" cy="68" r="78" fill="none" stroke="#B99A61" stroke-opacity=".48" stroke-dasharray="2 7"/><path d="M150 -22L163 55 228 68 163 81 150 158 137 81 72 68 137 55Z" fill="#D8B66F" fill-opacity=".08" stroke="#D8B66F" stroke-opacity=".65"/>${text(150,64,'道',32,'#E8D7A9',700,'text-anchor="middle"')}${text(150,91,'DAO',9,'#C7A66A',600,'text-anchor="middle" letter-spacing="3"')}</g>
-  <rect x="0" y="490" width="1000" height="1170" fill="#08131F" fill-opacity=".93"/>
-  <path d="M0 490Q250 465 500 490T1000 490" fill="none" stroke="#C7A66A" stroke-opacity=".55"/>
-  ${text(72,550,'01  ·  天命档案',10,'#C5A96D',600,'letter-spacing="3"')}
-  <g>${text(72,602,fmt(g.repositories.stars),34,'#F0DCA9',700)}${text(72,625,'STARS',9,'#A7B4BE',600,'letter-spacing="2"')}${line(250,570,250,630,.28)}${text(282,602,fmt(g.repositories.total),34,'#D6E7DF',700)}${text(282,625,'PUBLIC REPOSITORIES',9,'#A7B4BE',600,'letter-spacing="2"')}${line(530,570,530,630,.28)}${text(562,602,fmt(totalContrib),34,'#B9A8E8',700)}${text(562,625,'CONTRIBUTIONS · 365D',9,'#A7B4BE',600,'letter-spacing="2"')}${line(790,570,790,630,.28)}${text(820,602,fmt(g.repositories.forks),34,'#D9A98D',700)}${text(820,625,'FORKS',9,'#A7B4BE',600,'letter-spacing="2"')}</g>
-  ${sectionTitle(72,665,'02  ·  星河轨迹','三百六十五日 · 修行星图')}
-  ${heatCells}
-  ${text(72,844,'LESS',9,'#84939D',500,'letter-spacing="1"')}${[0,1,2,3,4].map((n)=>`<rect x="116" y="834" width="10" height="10" rx="2" fill="${['#60717C','#477F7C','#68B9A8','#B5C77B','#E4CB85'][n]}" opacity="${n===0?.2:.85}"/>`).join('')}${text(190,844,'MORE',9,'#84939D',500,'letter-spacing="1"')}${text(928,844,`${fmt(totalContrib)} 次灵力流转`,10,'#CDB77E',500,'text-anchor="end"')}
-  ${sectionTitle(72,890,'03  ·  洞天福地','已开辟的数字洞府')}
-  ${text(928,925,'TOP PROJECTS  /  SORTED BY STARS',8,'#8797A1',500,'text-anchor="end" letter-spacing="1.5"')}
-  ${repoRows || text(72,projectStartY,'尚未发现公开洞府。',12,'#AAB7C0')}
-  ${sectionTitle(72,languageTitleY,'04  ·  灵根天赋','代码灵根 · 技术属性')}
-  ${langRows || text(72,languageStartY,'灵根尚未显化。',12,'#AAB7C0')}
-  ${sectionTitle(72,achievementTitleY,'05  ·  天道碑','已刻录的修行印记')}
-  ${achievementNodes}
-  <path d="M72 ${footerY}H928" stroke="#B99A61" stroke-opacity=".35"/>
-  ${text(72,footerY+20,`本命灵兽 · ${petName} / ${petForm}  ·  成长 ${petGrowth}%`,9,'#A8C9BE',500)}
-  ${text(928,footerY+20,`ACTIVE ${fmt(activeDays)} DAYS  ·  BEST STREAK ${fmt(streak)}`,9,'#CDB77E',500,'text-anchor="end"')}
-  </svg>`;
-  await fs.writeFile('images/dao-world.svg',svg);
-  // Keep legacy filenames available for old links, but make them consistent visual entry points.
-  for (const name of ['profile','realm','pet','spirit-root','star-map','projects','achievements','annual']) {
-    await fs.writeFile(`images/${name}.svg`,svg);
-  }
+ // 03 · Pet, with a distinct jade-green sanctuary.
+ const petGrowth=clamp(pet.growth,0,100), petBar=820*petGrowth/100;
+ const petBody=`<g transform="translate(58 148)"><circle cx="92" cy="80" r="67" fill="#64D6C0" fill-opacity=".08" stroke="#79D4C0" stroke-opacity=".55"/><path d="M45 92 Q20 38 72 26 Q83 2 112 26 Q164 25 145 89 Q122 126 92 119 Q60 119 45 92Z" fill="#79D4C0" fill-opacity=".12" stroke="#79D4C0" stroke-width="2"/><path d="M68 67 Q80 54 92 67 Q105 54 117 67 M78 89 Q92 100 106 89" fill="none" stroke="#C5F4E8" stroke-width="3" stroke-linecap="round"/><text x="190" y="20" fill="${palette.jade}" font-size="12" letter-spacing="2">SPIRIT COMPANION</text><text x="190" y="60" fill="${palette.white}" font-size="34" font-weight="700">${esc(pet.name||'龙仔')}</text><text x="190" y="89" fill="${palette.jade}" font-size="17">${esc(pet.formName||'灵兽初生')}</text><text x="190" y="119" fill="${palette.muted}" font-size="12">灵兽等级 ${esc(pet.level||1)}　·　成长经验 ${fmt(pet.experience)}</text><rect x="190" y="145" width="650" height="10" rx="5" fill="#263852"/><rect x="190" y="145" width="${650*petGrowth/100}" height="10" rx="5" fill="${palette.jade}"/><text x="840" y="177" text-anchor="end" fill="${palette.jade}" font-size="12">成长 ${petGrowth}%</text></g>`;
+ await fs.writeFile('images/pet.svg',base({id:'spirit',title:'本命灵兽 · 灵契共生',kicker:'03 · SPIRIT COMPANION',subtitle:'灵兽随修为成长，进阶形态由经验自动解锁',height:365,accent:palette.jade,body:petBody}));
+
+ // 04 · Spirit roots / language spectrum.
+ const langs=(g.languages||[]).slice(0,6); const colors=[palette.gold,palette.jade,palette.violet,palette.blue,palette.rose,'#B6C7D9'];
+ const totalLang=langs.reduce((s,l)=>s+(Number(l.percentage)||0),0)||1; let offset=0;
+ const ring=langs.map((l,i)=>{const pct=(Number(l.percentage)||0)/totalLang*100, dash=2*Math.PI*57*pct/100, seg=`<circle cx="145" cy="222" r="57" fill="none" stroke="${colors[i%colors.length]}" stroke-width="18" stroke-dasharray="${dash} ${358-dash}" stroke-dashoffset="-${offset}" transform="rotate(-90 145 222)"/>`;offset+=2*Math.PI*57*pct/100;return seg;}).join('');
+ const langRows=langs.map((l,i)=>{const y=155+i*34;return `<circle cx="280" cy="${y-4}" r="5" fill="${colors[i%colors.length]}"/><text x="298" y="${y}" fill="${palette.white}" font-size="14">${esc(l.name)}</text><rect x="470" y="${y-12}" width="350" height="9" rx="4.5" fill="#263852"/><rect x="470" y="${y-12}" width="${350*clamp(l.percentage,0,100)/100}" height="9" rx="4.5" fill="${colors[i%colors.length]}"/><text x="850" y="${y}" text-anchor="end" fill="${palette.muted}" font-size="12">${Number(l.percentage||0).toFixed(1)}%</text>`}).join('');
+ const rootBody=`${ring}<text x="145" y="216" text-anchor="middle" fill="${palette.white}" font-size="16" font-weight="700">灵根</text><text x="145" y="238" text-anchor="middle" fill="${palette.muted}" font-size="10">LANGUAGE</text>${langRows}<text x="280" y="365" fill="${palette.muted}" font-size="11">依据公开仓库语言字节数统计 · 非传统五行命理推断</text>`;
+ await fs.writeFile('images/spirit-root.svg',base({id:'roots',title:'代码灵根 · 技术属性',kicker:'04 · SPIRITUAL ROOTS',subtitle:'以代码语言构成你的技术灵根图谱',height:405,accent:palette.violet,body:rootBody}));
+
+ // 05 · Contribution constellation.
+ const days=(activity.contributions?.daily||[]).slice(-364); const cols=52, rows=7, cell=11, gap=5, startX=72, startY=163;
+ const maxCount=Math.max(1,...days.map(d=>Number(d.count)||0));
+ const cells=days.map((d,i)=>{const col=Math.floor(i/7),row=i%7,level=clamp((Number(d.count)||0)/maxCount,0,1);const op=level===0?.12:.25+level*.75;return `<rect x="${startX+col*(cell+gap)}" y="${startY+row*(cell+gap)}" width="${cell}" height="${cell}" rx="3" fill="${palette.jade}" opacity="${op}"/>`;}).join('');
+ const starBody=`<g>${cells}</g><g transform="translate(72 285)"><text fill="${palette.gold}" font-size="13">${fmt(activity.contributions?.total)} 次</text><text x="90" fill="${palette.muted}" font-size="12">年度贡献</text><text x="300" fill="${palette.jade}" font-size="13">${fmt(milestones.activeDays)} 天</text><text x="390" fill="${palette.muted}" font-size="12">活跃修行</text><text x="590" fill="${palette.violet}" font-size="13">${fmt(milestones.longestStreak)} 天</text><text x="680" fill="${palette.muted}" font-size="12">最长连续</text></g><text x="72" y="150" fill="${palette.muted}" font-size="11">近 364 日 · 每一颗星点代表一天的修行记录</text>`;
+ await fs.writeFile('images/star-map.svg',base({id:'constellation',title:'天道星图 · 年度修行轨迹',kicker:'05 · CONTRIBUTION CONSTELLATION',subtitle:'将每日提交与贡献化作星辰轨迹',height:365,accent:palette.blue,body:starBody}));
+
+ // 06 · Repository halls as individual plaques.
+ const topRepos=[...(repos.items||[])].sort((a,b)=>(b.stars||0)-(a.stars||0)).slice(0,5);
+ const repoRows=topRepos.map((r,i)=>{const y=158+i*43;return `<g><path d="M58 ${y+8} h18 l9 -9 h30 v30 h-57Z" fill="${palette.gold}" fill-opacity=".12" stroke="${palette.gold}" stroke-opacity=".5"/><text x="132" y="${y+5}" fill="${palette.white}" font-size="15" font-weight="600">${esc(r.name)}</text><text x="132" y="${y+23}" fill="${palette.muted}" font-size="11">${esc((r.description||'尚未留下洞府铭文').slice(0,66))}</text><text x="900" y="${y+7}" text-anchor="end" fill="${palette.gold}" font-size="13">✦ ${fmt(r.stars)}</text></g>`}).join('')||`<text x="58" y="170" fill="${palette.muted}" font-size="14">尚未发现公开洞府</text>`;
+ await fs.writeFile('images/projects.svg',base({id:'realms',title:'洞天福地 · 开源项目',kicker:'06 · REPOSITORY REALMS',subtitle:'以项目为洞府，以开源为道场 · 按 Star 排序',height:390,accent:palette.gold,body:repoRows}));
+
+ // 07 · Achievements as engraved talismans.
+ const unlocked=(a.unlocked||[]).slice(0,8); const badges=unlocked.map((x,i)=>{const col=i%4,row=Math.floor(i/4),x0=58+col*225,y=155+row*92;return `<g transform="translate(${x0} ${y})"><path d="M0 0 h174 l20 22 v48 l-20 22 h-174 l-20 -22 v-48Z" fill="#152943" stroke="${palette.gold}" stroke-opacity=".55"/><circle cx="25" cy="45" r="15" fill="${palette.gold}" fill-opacity=".16" stroke="${palette.gold}"/><path d="M18 45 l5 5 10 -12" fill="none" stroke="${palette.gold}" stroke-width="2.5" stroke-linecap="round"/><text x="50" y="38" fill="${palette.gold}" font-size="13" font-weight="700">${esc(x.name)}</text><text x="50" y="58" fill="${palette.muted}" font-size="10">${esc(x.description||'天道印记')}</text></g>`}).join('');
+ const achBody=badges||`<text x="58" y="180" fill="${palette.muted}" font-size="14">修行尚在途中，第一枚天道印记等待点亮。</text>`;
+ await fs.writeFile('images/achievements.svg',base({id:'merit',title:'天道碑 · 修行成就',kicker:'07 · MERIT & ACHIEVEMENTS',subtitle:`已点亮 ${a.unlockedCount||0} / ${a.total||0} 枚印记`,height:365,accent:palette.rose,body:achBody}));
+
+ // 08 · Annual chronicle, styled as a scroll.
+ let history={records:[]}; try { history=await readJson(`data/history/yearly/${new Date().getUTCFullYear()}.json`); } catch {}
+ const annualBody=`<g transform="translate(58 157)">${metric(0,0,'本年留痕 / SNAPSHOTS',fmt(history.records?.length||0),palette.gold,'已记录的每日推演')}${metric(300,0,'活跃修行 / ACTIVE DAYS',fmt(milestones.activeDays),palette.jade,'近一年活跃天数')}${metric(610,0,'最长闭关 / BEST STREAK',fmt(milestones.longestStreak),palette.violet,'连续修行纪录')}</g><path d="M58 250 Q500 220 940 250" fill="none" stroke="${palette.gold}" stroke-opacity=".35" stroke-width="2"/><text x="500" y="280" text-anchor="middle" fill="${palette.muted}" font-size="11">${new Date().getUTCFullYear()} · 以日为卷，以年为篇</text>`;
+ await fs.writeFile('images/annual.svg',base({id:'chronicle',title:'岁时长卷 · 修行年鉴',kicker:'08 · ANNUAL CHRONICLE',subtitle:'把每日积累，写成自己的修行年谱',height:330,accent:palette.violet,body:annualBody}));
 }
