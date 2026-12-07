@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "unlocked": [
+    {
+      "id": "first-commit",
+      "name": "初入仙途",
+      "description": "首次有效贡献",
+      "metric": "contributions",
+      "threshold": 1,
+      "unlockedAt": "2026-12-07T06:47:30.918Z"
+    },
+    {
+      "id": "first-repo",
+      "name": "开辟洞府",
+      "description": "拥有首个公开仓库",
+      "metric": "repositories",
+      "threshold": 1,
+      "unlockedAt": "2026-12-07T06:47:30.918Z"
+    },
+    {
+      "id": "first-star",
+      "name": "初获天道认可",
+      "description": "获得首个 Star",
+      "metric": "stars",
+      "threshold": 1,
+      "unlockedAt": "2026-12-07T06:47:30.918Z"
+    },
+    {
+      "id": "ten-repos",
+      "name": "洞府成群",
+      "description": "拥有 10 个公开仓库",
+      "metric": "repositories",
+      "threshold": 10,
+      "unlockedAt": "2026-12-07T06:47:30.918Z"
+    }
+  ],
+  "total": 8,
+  "unlockedCount": 4,
+  "meta": {
+    "calculatedAt": "2026-12-07T06:47:30.918Z"
+  }
+}

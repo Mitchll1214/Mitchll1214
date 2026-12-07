@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "cultivation": {
+    "realmId": "foundation",
+    "realmName": "筑基境",
+    "stage": "大圆满",
+    "level": 2,
+    "experience": 2970,
+    "nextLevelExperience": 3000,
+    "progress": 98.5
+  },
+  "attributes": {
+    "development": 5720,
+    "consistency": 2890,
+    "creation": 2281,
+    "influence": 1466,
+    "collaboration": 0
+  },
+  "milestones": {
+    "activeDays": 75,
+    "longestStreak": 6,
+    "totalContributions": 304,
+    "totalStars": 25,
+    "totalRepositories": 25
+  },
+  "meta": {
+    "calculatedAt": "2026-12-07T06:47:30.918Z",
+    "formulaVersion": "2.0.0"
+  }
+}
