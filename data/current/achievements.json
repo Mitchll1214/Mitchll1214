@@ -7,7 +7,7 @@
       "description": "首次有效贡献",
       "metric": "contributions",
       "threshold": 1,
-      "unlockedAt": "2026-12-07T06:47:30.918Z"
+      "unlockedAt": "2026-12-07T08:23:44.509Z"
     },
     {
       "id": "first-repo",
@@ -15,7 +15,7 @@
       "description": "拥有首个公开仓库",
       "metric": "repositories",
       "threshold": 1,
-      "unlockedAt": "2026-12-07T06:47:30.918Z"
+      "unlockedAt": "2026-12-07T08:23:44.509Z"
     },
     {
       "id": "first-star",
@@ -23,7 +23,7 @@
       "description": "获得首个 Star",
       "metric": "stars",
       "threshold": 1,
-      "unlockedAt": "2026-12-07T06:47:30.918Z"
+      "unlockedAt": "2026-12-07T08:23:44.509Z"
     },
     {
       "id": "ten-repos",
@@ -31,12 +31,12 @@
       "description": "拥有 10 个公开仓库",
       "metric": "repositories",
       "threshold": 10,
-      "unlockedAt": "2026-12-07T06:47:30.918Z"
+      "unlockedAt": "2026-12-07T08:23:44.509Z"
     }
   ],
   "total": 8,
   "unlockedCount": 4,
   "meta": {
-    "calculatedAt": "2026-12-07T06:47:30.918Z"
+    "calculatedAt": "2026-12-07T08:23:44.509Z"
   }
 }

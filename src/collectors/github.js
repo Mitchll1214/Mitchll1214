@@ -9,7 +9,7 @@ async function graphql(query, variables, token) {
 const QUERY = `query($login:String!,$from:DateTime!,$to:DateTime!,$after:String){
   user(login:$login){ login name avatarUrl createdAt followers{totalCount} following{totalCount}
     contributionsCollection(from:$from,to:$to){ contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } } totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions }
-    repositories(first:100,after:$after,ownerAffiliations:OWNER,privacy:PUBLIC, orderBy:{field:UPDATED_AT,direction:DESC}){ totalCount pageInfo{hasNextPage endCursor} nodes{ nameWithOwner name description url stargazerCount forkCount updatedAt isFork primaryLanguage{name} languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}} } }
+    repositories(first:100,after:$after,ownerAffiliations:OWNER,privacy:PUBLIC, orderBy:{field:UPDATED_AT,direction:DESC}){ totalCount pageInfo{hasNextPage endCursor} nodes{ nameWithOwner name description url stargazerCount forkCount updatedAt isFork primaryLanguage{name} languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}} releases(first:1){totalCount} } }
   }
 }`;
 export async function collectGitHub({ login, token, timezone = 'Asia/Shanghai' }) {
@@ -32,6 +32,7 @@ export async function collectGitHub({ login, token, timezone = 'Asia/Shanghai' }
   const languages = new Map();
   for (const repo of repos) for (const edge of repo.languages.edges) languages.set(edge.node.name, (languages.get(edge.node.name) || 0) + edge.size);
   const totalBytes = [...languages.values()].reduce((a,b)=>a+b,0);
+  const releaseCount = repos.reduce((n, r) => n + (r.releases?.totalCount || 0), 0);
   const languageStats = [...languages].map(([name, bytes]) => ({ name, bytes, percentage: totalBytes ? +(bytes / totalBytes * 100).toFixed(2) : 0 })).sort((a,b)=>b.bytes-a.bytes);
   return {
     schemaVersion: 2,
@@ -39,6 +40,7 @@ export async function collectGitHub({ login, token, timezone = 'Asia/Shanghai' }
     repositories: { total: repos.length, totalCount: user.repositories.totalCount, owned: publicRepos.length, stars, forks, items: repos.map(r => ({ name: r.name, fullName: r.nameWithOwner, description: r.description, url: r.url, stars: r.stargazerCount, forks: r.forkCount, updatedAt: r.updatedAt, isFork: r.isFork, primaryLanguage: r.primaryLanguage?.name || null })) },
     activity: { contributions: { total: cal.totalContributions, daily, period: 'rolling-365-days', timezone: 'GitHub calendar' }, contributionBreakdown: { commits: user.contributionsCollection.totalCommitContributions, pullRequests: user.contributionsCollection.totalPullRequestContributions, issues: user.contributionsCollection.totalIssueContributions, reviews: user.contributionsCollection.totalPullRequestReviewContributions } },
     languages: languageStats,
+    releases: { totalCount: releaseCount },
     meta: { fetchedAt: new Date().toISOString(), status: 'success', source: 'github-graphql', complete: true, repositoryPages: pages, timezone }
   };
 }

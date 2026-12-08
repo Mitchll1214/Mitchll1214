@@ -45,10 +45,26 @@ export async function renderAll() {
  const realmBody=`<g transform="translate(58 148)"><text fill="${palette.gold}" font-size="14" letter-spacing="2">CURRENT REALM</text><text y="54" fill="${palette.white}" font-size="38" font-weight="700">${esc(cultivation.realmName||'初入仙途')}</text><text y="82" fill="${palette.jade}" font-size="18">${esc(cultivation.stage||'炼气初期')} · 第 ${esc(cultivation.level||1)} 重</text><text x="835" y="12" text-anchor="end" fill="${palette.muted}" font-size="12">修为境界进度</text><text x="835" y="57" text-anchor="end" fill="${palette.gold}" font-size="36" font-weight="700">${progress.toFixed(1)}%</text><rect x="0" y="112" width="840" height="15" rx="7.5" fill="#263852"/><rect x="0" y="112" width="${barW}" height="15" rx="7.5" fill="url(#accent-realm)"/><circle cx="${barW}" cy="119.5" r="9" fill="${palette.gold}" stroke="#FFF0C6" stroke-width="2"/><text y="157" fill="${palette.muted}" font-size="12">${fmt(cultivation.experience)} EXP</text><text x="840" y="157" text-anchor="end" fill="${palette.muted}" font-size="12">下一境界目标 ${fmt(cultivation.nextLevelExperience)} EXP</text></g>`;
  await fs.writeFile('images/realm.svg',base({id:'realm',title:'境界 · 修行者当前道行',kicker:'02 · CULTIVATION REALM',subtitle:'境界随真实贡献成长，修为进度每日推演',height:345,accent:palette.gold,body:realmBody}));
 
- // 03 · Pet, with a distinct jade-green sanctuary.
- const petGrowth=clamp(pet.growth,0,100), petBar=820*petGrowth/100;
- const petBody=`<g transform="translate(58 148)"><circle cx="92" cy="80" r="67" fill="#64D6C0" fill-opacity=".08" stroke="#79D4C0" stroke-opacity=".55"/><path d="M45 92 Q20 38 72 26 Q83 2 112 26 Q164 25 145 89 Q122 126 92 119 Q60 119 45 92Z" fill="#79D4C0" fill-opacity=".12" stroke="#79D4C0" stroke-width="2"/><path d="M68 67 Q80 54 92 67 Q105 54 117 67 M78 89 Q92 100 106 89" fill="none" stroke="#C5F4E8" stroke-width="3" stroke-linecap="round"/><text x="190" y="20" fill="${palette.jade}" font-size="12" letter-spacing="2">SPIRIT COMPANION</text><text x="190" y="60" fill="${palette.white}" font-size="34" font-weight="700">${esc(pet.name||'龙仔')}</text><text x="190" y="89" fill="${palette.jade}" font-size="17">${esc(pet.formName||'灵兽初生')}</text><text x="190" y="119" fill="${palette.muted}" font-size="12">灵兽等级 ${esc(pet.level||1)}　·　成长经验 ${fmt(pet.experience)}</text><rect x="190" y="145" width="650" height="10" rx="5" fill="#263852"/><rect x="190" y="145" width="${650*petGrowth/100}" height="10" rx="5" fill="${palette.jade}"/><text x="840" y="177" text-anchor="end" fill="${palette.jade}" font-size="12">成长 ${petGrowth}%</text></g>`;
- await fs.writeFile('images/pet.svg',base({id:'spirit',title:'本命灵兽 · 灵契共生',kicker:'03 · SPIRIT COMPANION',subtitle:'灵兽随修为成长，进阶形态由经验自动解锁',height:365,accent:palette.jade,body:petBody}));
+ // 03 · Spirit beast: render all six evolution assets directly into the SVG.
+ // The assets are embedded inline so GitHub's SVG sanitizer does not need external image URLs.
+ const petConfig=await readJson('config/pet.json');
+ const petGrowth=clamp(pet.growth,0,100);
+ const unlockedPetForms=new Set(pet.unlockedForms||[]);
+ const currentIndex=Math.max(0,petConfig.forms.findIndex(f=>f.id===pet.stage));
+ const cards=[];
+ for(let i=0;i<petConfig.forms.length;i++){
+   const form=petConfig.forms[i], file=form.asset;
+   let raw=await fs.readFile(file,'utf8');
+   const inner=raw.replace(/^.*?<svg[^>]*>/s,'').replace(/<\/svg>\s*$/,'');
+   const prefix=`pet${i}-`;
+   const safeInner=inner.replace(/\bid="([^"]+)"/g,`id="${prefix}$1"`).replace(/url\(#([^\)]+)\)/g,`url(#${prefix}$1)`);
+   const x=38+(i%3)*310, y=280+Math.floor(i/3)*240;
+   const active=form.id===pet.stage, isUnlocked=unlockedPetForms.has(form.id);
+   const stroke=active?palette.jade:(isUnlocked?palette.gold:'#53647B');
+   cards.push(`<g transform="translate(${x} ${y})"><rect width="286" height="232" rx="17" fill="#0B192B" fill-opacity=".78" stroke="${stroke}" stroke-width="${active?2.5:1.1}" stroke-opacity="${active?1:.62}"/><path d="M14 43 H272" stroke="${stroke}" stroke-opacity=".35"/><circle cx="24" cy="23" r="13" fill="${stroke}" fill-opacity=".15" stroke="${stroke}"/><text x="24" y="27" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">0${i+1}</text><text x="48" y="29" fill="${palette.white}" font-size="16" font-weight="700">${esc(form.name)}</text><svg x="15" y="47" width="256" height="142" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">${safeInner}</svg><text x="16" y="207" fill="${palette.muted}" font-size="10">${esc(form.description||'灵契进化形态')}</text><text x="270" y="207" text-anchor="end" fill="${active?palette.jade:(isUnlocked?palette.gold:palette.muted)}" font-size="10">${active?'当前形态':(isUnlocked?'已解锁':'未解锁')}</text>${active?`<rect x="0.8" y=".8" width="284.4" height="230.4" rx="16" fill="none" stroke="${palette.jade}" stroke-width="1" stroke-opacity=".65"/>`:''}</g>`);
+ }
+ const petBody=`<g transform="translate(48 132)"><text x="0" y="0" fill="${palette.jade}" font-size="12" letter-spacing="2">JADE EASTERN DRAGON · SPIRIT COMPANION</text><text x="0" y="43" fill="${palette.white}" font-size="31" font-weight="700">${esc(petConfig.name||'青玉')} · ${esc(petConfig.species||'青玉东方神龙')}</text><text x="0" y="70" fill="${palette.muted}" font-size="12">${esc(pet.formName||'灵兽初生')}　·　灵兽等级 ${esc(pet.level||1)}　·　成长经验 ${fmt(pet.experience)}</text><text x="890" y="42" text-anchor="end" fill="${palette.jade}" font-size="26" font-weight="700">${petGrowth.toFixed(1)}%</text><rect x="0" y="88" width="890" height="9" rx="4.5" fill="#263852"/><rect x="0" y="88" width="${890*petGrowth/100}" height="9" rx="4.5" fill="${palette.jade}"/><text x="0" y="117" fill="${palette.muted}" font-size="10">灵兽进化图鉴 · 六阶形态 · 当前形态高亮</text></g>${cards.join('')}`;
+ await fs.writeFile('images/pet.svg',base({id:'spirit',title:'本命灵兽 · 青玉东方神龙',kicker:'03 · SPIRIT COMPANION',subtitle:'同一灵兽的六阶成长图鉴 · 形态随真实修为经验解锁',height:810,accent:palette.jade,body:petBody}));
 
  // 04 · Spirit roots / language spectrum.
  const langs=(g.languages||[]).slice(0,6); const colors=[palette.gold,palette.jade,palette.violet,palette.blue,palette.rose,'#B6C7D9'];
@@ -66,7 +82,11 @@ export async function renderAll() {
  await fs.writeFile('images/star-map.svg',base({id:'constellation',title:'天道星图 · 年度修行轨迹',kicker:'05 · CONTRIBUTION CONSTELLATION',subtitle:'将每日提交与贡献化作星辰轨迹',height:365,accent:palette.blue,body:starBody}));
 
  // 06 · Repository halls as individual plaques.
- const topRepos=[...(repos.items||[])].sort((a,b)=>(b.stars||0)-(a.stars||0)).slice(0,5);
+ const repoProfile=await readJson('config/profile.json');
+ const excluded=new Set(repoProfile.excludeRepositories||[]);
+ const featured=repoProfile.featuredRepositories||[];
+ const eligible=(repos.items||[]).filter(r=>!excluded.has(r.name)&&!excluded.has(r.fullName));
+ const topRepos=[...eligible].sort((a,b)=>{const ai=featured.indexOf(a.name),bi=featured.indexOf(b.name); if(ai!==-1||bi!==-1) return (ai===-1?999:ai)-(bi===-1?999:bi); return (b.stars||0)-(a.stars||0);}).slice(0,Number(repoProfile.maxFeaturedRepositories)||6);
  const repoRows=topRepos.map((r,i)=>{const y=158+i*43;return `<g><path d="M58 ${y+8} h18 l9 -9 h30 v30 h-57Z" fill="${palette.gold}" fill-opacity=".12" stroke="${palette.gold}" stroke-opacity=".5"/><text x="132" y="${y+5}" fill="${palette.white}" font-size="15" font-weight="600">${esc(r.name)}</text><text x="132" y="${y+23}" fill="${palette.muted}" font-size="11">${esc((r.description||'尚未留下洞府铭文').slice(0,66))}</text><text x="900" y="${y+7}" text-anchor="end" fill="${palette.gold}" font-size="13">✦ ${fmt(r.stars)}</text></g>`}).join('')||`<text x="58" y="170" fill="${palette.muted}" font-size="14">尚未发现公开洞府</text>`;
  await fs.writeFile('images/projects.svg',base({id:'realms',title:'洞天福地 · 开源项目',kicker:'06 · REPOSITORY REALMS',subtitle:'以项目为洞府，以开源为道场 · 按 Star 排序',height:390,accent:palette.gold,body:repoRows}));
 
@@ -76,7 +96,10 @@ export async function renderAll() {
  await fs.writeFile('images/achievements.svg',base({id:'merit',title:'天道碑 · 修行成就',kicker:'07 · MERIT & ACHIEVEMENTS',subtitle:`已点亮 ${a.unlockedCount||0} / ${a.total||0} 枚印记`,height:365,accent:palette.rose,body:achBody}));
 
  // 08 · Annual chronicle, styled as a scroll.
- let history={records:[]}; try { history=await readJson(`data/history/yearly/${new Date().getUTCFullYear()}.json`); } catch {}
- const annualBody=`<g transform="translate(58 157)">${metric(0,0,'本年留痕 / SNAPSHOTS',fmt(history.records?.length||0),palette.gold,'已记录的每日推演')}${metric(300,0,'活跃修行 / ACTIVE DAYS',fmt(milestones.activeDays),palette.jade,'近一年活跃天数')}${metric(610,0,'最长闭关 / BEST STREAK',fmt(milestones.longestStreak),palette.violet,'连续修行纪录')}</g><path d="M58 250 Q500 220 940 250" fill="none" stroke="${palette.gold}" stroke-opacity=".35" stroke-width="2"/><text x="500" y="280" text-anchor="middle" fill="${palette.muted}" font-size="11">${new Date().getUTCFullYear()} · 以日为卷，以年为篇</text>`;
+ const profileConfig=await readJson('config/profile.json');
+ const yearParts=new Intl.DateTimeFormat('en-CA',{timeZone:profileConfig.timezone||'Asia/Shanghai',year:'numeric'}).formatToParts(new Date());
+ const currentYear=Number(yearParts.find(x=>x.type==='year')?.value||new Date().getUTCFullYear());
+ let history={records:[]}; try { history=await readJson(`data/history/yearly/${currentYear}.json`); } catch {}
+ const annualBody=`<g transform="translate(58 157)">${metric(0,0,'本年留痕 / SNAPSHOTS',fmt(history.records?.length||0),palette.gold,'已记录的每日推演')}${metric(300,0,'活跃修行 / ACTIVE DAYS',fmt(milestones.activeDays),palette.jade,'近一年活跃天数')}${metric(610,0,'最长闭关 / BEST STREAK',fmt(milestones.longestStreak),palette.violet,'连续修行纪录')}</g><path d="M58 250 Q500 220 940 250" fill="none" stroke="${palette.gold}" stroke-opacity=".35" stroke-width="2"/><text x="500" y="280" text-anchor="middle" fill="${palette.muted}" font-size="11">${currentYear} · 以日为卷，以年为篇</text>`;
  await fs.writeFile('images/annual.svg',base({id:'chronicle',title:'岁时长卷 · 修行年鉴',kicker:'08 · ANNUAL CHRONICLE',subtitle:'把每日积累，写成自己的修行年谱',height:330,accent:palette.violet,body:annualBody}));
 }

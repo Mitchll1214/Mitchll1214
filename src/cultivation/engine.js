@@ -6,7 +6,7 @@ export function calculateCultivation(github, config) {
   const stars = github.repositories.stars || 0;
   const repos = github.repositories.owned || 0;
   const prs = github.activity.contributionBreakdown.pullRequests || 0;
-  const releases = github.releases?.length || 0;
+  const releases = github.releases?.totalCount ?? github.releases?.length ?? 0;
   // Logarithmic components prevent old accounts or popular repositories dominating indefinitely.
   const development = Math.round(Math.log1p(contributions) * 1000);
   const consistency = Math.round(Math.log1p(activeDays) * 600 + Math.log1p(longestStreak) * 150);

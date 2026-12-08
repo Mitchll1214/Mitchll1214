@@ -1,11 +1,49 @@
 {
-  "name": "龙仔",
+  "name": "青玉",
   "forms": [
-    {"id":"egg","name":"灵兽蛋","threshold":0,"asset":"assets/dragons/dragon-egg.svg"},
-    {"id":"baby","name":"幼年龙仔","threshold":100,"asset":"assets/dragons/baby-dragon.svg"},
-    {"id":"jade","name":"青鳞幼龙","threshold":500,"asset":"assets/dragons/jade-dragon.svg"},
-    {"id":"spirit","name":"灵角神龙","threshold":1500,"asset":"assets/dragons/spirit-dragon.svg"},
-    {"id":"golden","name":"金鳞神龙","threshold":4000,"asset":"assets/dragons/golden-dragon.svg"},
-    {"id":"divine","name":"五爪金龙","threshold":10000,"asset":"assets/dragons/divine-dragon.svg"}
-  ]
+    {
+      "id": "egg",
+      "name": "灵兽蛋",
+      "threshold": 0,
+      "asset": "assets/dragons/dragon-egg.svg",
+      "description": "青玉灵卵，玉脉灵光在壳中流转"
+    },
+    {
+      "id": "baby",
+      "name": "幼年龙仔",
+      "threshold": 100,
+      "asset": "assets/dragons/baby-dragon.svg",
+      "description": "初生幼龙，四爪初成，灵气未敛"
+    },
+    {
+      "id": "jade",
+      "name": "青鳞幼龙",
+      "threshold": 500,
+      "asset": "assets/dragons/jade-dragon.svg",
+      "description": "青鳞渐密，龙身修长，灵目初开"
+    },
+    {
+      "id": "spirit",
+      "name": "灵角神龙",
+      "threshold": 1500,
+      "asset": "assets/dragons/spirit-dragon.svg",
+      "description": "灵角舒展，龙须生辉，神采渐成"
+    },
+    {
+      "id": "golden",
+      "name": "金鳞神龙",
+      "threshold": 4000,
+      "asset": "assets/dragons/golden-dragon.svg",
+      "description": "金鳞覆脊，青金交映，威仪初显"
+    },
+    {
+      "id": "divine",
+      "name": "五爪金龙",
+      "threshold": 10000,
+      "asset": "assets/dragons/divine-dragon.svg",
+      "description": "五爪齐备，金辉照彻，神龙大成"
+    }
+  ],
+  "species": "青玉东方神龙",
+  "visualStyle": "cinematic-fantasy-vector"
 }

@@ -17,7 +17,7 @@
 <p><sub>SPIRIT COMPANION · 灵契共生，随修为逐步进化</sub></p>
 <p align="center"><img src="./images/pet.svg" width="100%" alt="本命灵兽成长面板"/></p>
 
-## ☯️ 04 · 五行灵根
+## ☯️ 04 · 代码灵根
 <p><sub>SPIRITUAL ROOTS · 以公开仓库的代码语言构成技术灵根</sub></p>
 <p align="center"><img src="./images/spirit-root.svg" width="100%" alt="技术灵根分布"/></p>
 
@@ -38,4 +38,4 @@
 <p align="center"><img src="./images/annual.svg" width="100%" alt="修行年鉴"/></p>
 
 ---
-<p align="center"><sub>天道数据更新于 2026-12-07T08:11:22.200Z · <a href="https://github.com/Mitchll1214">GitHub 本命道场</a></sub></p>
+<p align="center"><sub>天道数据更新于 2026-12-07T10:32:34.208Z · <a href="https://github.com/Mitchll1214">GitHub 本命道场</a></sub></p>

@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="灵兽蛋">
- <defs><radialGradient id="a"><stop stop-color="#D8B66A" stop-opacity=".35"/><stop offset="1" stop-color="#111F35" stop-opacity="0"/></radialGradient><linearGradient id="b"><stop stop-color="#E7EDF5"/><stop offset=".5" stop-color="#D8B66A"/><stop offset="1" stop-color="#8D9AAF"/></linearGradient></defs>
- <ellipse cx="160" cy="110" rx="145" ry="100" fill="url(#a)"/>
- <path d="M74 145 Q40 111 68 76 Q86 52 117 68 Q134 34 161 56 Q189 37 207 67 Q246 59 257 94 Q274 130 235 151 Q209 170 177 151 Q146 180 112 157 Q91 162 74 145Z" fill="url(#b)" stroke="#F0D99A" stroke-opacity=".7" stroke-width="3"/>
- <path d="M115 71 Q90 29 79 25 Q83 61 108 88 M191 67 Q213 25 232 27 Q224 62 202 87" fill="none" stroke="#D8B66A" stroke-width="10" stroke-linecap="round"/>
- <path d="M91 118 Q53 112 43 145 Q77 137 101 146 M221 119 Q267 106 277 138 Q246 137 225 151" fill="none" stroke="#D8B66A" stroke-width="8" stroke-linecap="round"/>
- <ellipse cx="128" cy="108" rx="7" ry="10" fill="#080F1D"/><ellipse cx="194" cy="108" rx="7" ry="10" fill="#080F1D"/>
- <path d="M145 132 Q160 142 176 131" fill="none" stroke="#080F1D" stroke-width="4" stroke-linecap="round"/>
- <path d="M157 153 Q160 183 145 193 M175 151 Q193 178 187 194" fill="none" stroke="#D8B66A" stroke-width="5" stroke-linecap="round"/>
- <circle cx="160" cy="53" r="5" fill="#F0D99A"/><circle cx="48" cy="72" r="3" fill="#F0D99A"/><circle cx="270" cy="67" r="4" fill="#F0D99A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="灵兽蛋青玉东方神龙进化形态">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#B8F2E8"/><stop offset=".34" stop-color="#2B8F91"/><stop offset=".7" stop-color="#123847"/><stop offset="1" stop-color="#E8C978"/></linearGradient>
+ <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F2E9D1"/><stop offset=".5" stop-color="#B8F2E8"/><stop offset="1" stop-color="#6B9B98"/></linearGradient>
+ <linearGradient id="head" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B8F2E8"/><stop offset=".55" stop-color="#2B8F91"/><stop offset="1" stop-color="#102A3C"/></linearGradient>
+ <linearGradient id="horn"><stop stop-color="#F8F0D5"/><stop offset=".55" stop-color="#E8C978"/><stop offset="1" stop-color="#8D6B3B"/></linearGradient>
+ <radialGradient id="a"><stop stop-color="#B8F2E8" stop-opacity=".38"/><stop offset="1" stop-color="#071522" stop-opacity="0"/></radialGradient>
+ <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E5F4E6"/><stop offset=".35" stop-color="#2B8F91"/><stop offset=".72" stop-color="#164452"/><stop offset="1" stop-color="#E8C978"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<ellipse cx="160" cy="117" rx="153" ry="104" fill="url(#a)"/>
+<ellipse cx="160" cy="190" rx="90" ry="14" fill="#06101c" opacity=".65"/><ellipse cx="160" cy="118" rx="75" ry="91" fill="url(#shell)" stroke="#E8C978" stroke-width="3"/><path d="M160 29 L145 76 170 99 143 132 160 207 M90 91 L130 106 112 142 160 158 205 132 190 94" fill="none" stroke="#B8F2E8" stroke-width="4" opacity=".85"/><path d="M160 46 Q188 90 160 119 Q132 149 160 190" fill="none" stroke="#E8C978" stroke-width="2" opacity=".7"/><circle cx="160" cy="115" r="23" fill="#B8F2E8" opacity=".22" filter="url(#glow)"/>
+<path d="M20 202 Q90 190 160 202 T300 202" fill="none" stroke="#E8C978" stroke-opacity=".45" stroke-width="1.2"/>
+<g fill="#B8F2E8" opacity=".65"><circle cx="34" cy="54" r="2"/><circle cx="287" cy="43" r="2.5"/><circle cx="44" cy="180" r="1.5"/><circle cx="286" cy="184" r="1.8"/></g>
 </svg>

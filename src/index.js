@@ -50,7 +50,7 @@ async function render(){
 <p><sub>SPIRIT COMPANION · 灵契共生，随修为逐步进化</sub></p>
 <p align="center"><img src="./images/pet.svg" width="100%" alt="本命灵兽成长面板"/></p>
 
-## ☯️ 04 · 五行灵根
+## ☯️ 04 · 代码灵根
 <p><sub>SPIRITUAL ROOTS · 以公开仓库的代码语言构成技术灵根</sub></p>
 <p align="center"><img src="./images/spirit-root.svg" width="100%" alt="技术灵根分布"/></p>
 
@@ -78,7 +78,7 @@ async function render(){
 async function verify(){
  const fs=await import('node:fs/promises');
  for(const f of ['profile','realm','pet','spirit-root','star-map','projects','achievements','annual']){const s=await fs.readFile(`images/${f}.svg`,'utf8');if(!s.startsWith('<svg')||!s.includes('</svg>'))throw new Error(`Invalid SVG: ${f}`)}
- const r=await fs.readFile('README.md','utf8');if(!r.includes('images/profile.svg')||!r.includes('images/cultivator.png')||!r.includes('## 🧘 02'))throw new Error('README missing modular sections'); await fs.access('images/cultivator.png'); console.log('Generated assets verified.');
+ const petConfig=await readJson('config/pet.json'); for(const form of petConfig.forms){await fs.access(form.asset)} const petSvg=await fs.readFile('images/pet.svg','utf8'); if(!petSvg.includes('六阶形态') || !petSvg.includes('青玉东方神龙')) throw new Error('Pet evolution gallery was not rendered'); const r=await fs.readFile('README.md','utf8');if(!r.includes('images/profile.svg')||!r.includes('images/cultivator.png')||!r.includes('## 🧘 02'))throw new Error('README missing modular sections'); await fs.access('images/cultivator.png'); console.log('Generated assets verified.');
 }
 if(cmd==='collect') await collect();
 else if(cmd==='cultivate') await cultivate();

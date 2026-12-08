@@ -5,12 +5,12 @@
     "realmName": "筑基境",
     "stage": "大圆满",
     "level": 2,
-    "experience": 2970,
+    "experience": 2978,
     "nextLevelExperience": 3000,
-    "progress": 98.5
+    "progress": 98.9
   },
   "attributes": {
-    "development": 5720,
+    "development": 5746,
     "consistency": 2890,
     "creation": 2281,
     "influence": 1466,
@@ -19,12 +19,12 @@
   "milestones": {
     "activeDays": 75,
     "longestStreak": 6,
-    "totalContributions": 304,
+    "totalContributions": 312,
     "totalStars": 25,
     "totalRepositories": 25
   },
   "meta": {
-    "calculatedAt": "2026-12-07T06:47:30.918Z",
+    "calculatedAt": "2026-12-07T08:23:44.508Z",
     "formulaVersion": "2.0.0"
   }
 }
