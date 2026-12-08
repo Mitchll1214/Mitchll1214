@@ -2,13 +2,13 @@
   "schemaVersion": 2,
   "pet": {
     "id": "dragon-001",
-    "name": "龙仔",
+    "name": "青玉",
     "level": 3,
     "stage": "jade",
     "formName": "青鳞幼龙",
-    "experience": 626,
+    "experience": 638,
     "nextLevelExperience": 1500,
-    "growth": 12.6,
+    "growth": 13.8,
     "asset": "assets/dragons/jade-dragon.svg",
     "mood": "cultivating",
     "unlockedForms": [
@@ -18,10 +18,6 @@
     ]
   },
   "meta": {
-<<<<<<< HEAD
-    "calculatedAt": "2026-12-07T08:23:44.508Z"
-=======
-    "calculatedAt": "2026-12-07T21:50:30.183Z"
->>>>>>> 61ad54780417768266591db7591226035903fc0a
+    "calculatedAt": "2026-12-08T20:22:34.384Z"
   }
 }

@@ -7,11 +7,7 @@
       "description": "首次有效贡献",
       "metric": "contributions",
       "threshold": 1,
-<<<<<<< HEAD
-      "unlockedAt": "2026-12-07T08:23:44.509Z"
-=======
-      "unlockedAt": "2026-12-07T21:50:30.183Z"
->>>>>>> 61ad54780417768266591db7591226035903fc0a
+      "unlockedAt": "2026-12-08T20:22:34.384Z"
     },
     {
       "id": "first-repo",
@@ -19,11 +15,7 @@
       "description": "拥有首个公开仓库",
       "metric": "repositories",
       "threshold": 1,
-<<<<<<< HEAD
-      "unlockedAt": "2026-12-07T08:23:44.509Z"
-=======
-      "unlockedAt": "2026-12-07T21:50:30.183Z"
->>>>>>> 61ad54780417768266591db7591226035903fc0a
+      "unlockedAt": "2026-12-08T20:22:34.384Z"
     },
     {
       "id": "first-star",
@@ -31,11 +23,15 @@
       "description": "获得首个 Star",
       "metric": "stars",
       "threshold": 1,
-<<<<<<< HEAD
-      "unlockedAt": "2026-12-07T08:23:44.509Z"
-=======
-      "unlockedAt": "2026-12-07T21:50:30.183Z"
->>>>>>> 61ad54780417768266591db7591226035903fc0a
+      "unlockedAt": "2026-12-08T20:22:34.384Z"
+    },
+    {
+      "id": "first-release",
+      "name": "灵宝出世",
+      "description": "发布首个 Release",
+      "metric": "releases",
+      "threshold": 1,
+      "unlockedAt": "2026-12-08T20:22:34.384Z"
     },
     {
       "id": "ten-repos",
@@ -43,20 +39,12 @@
       "description": "拥有 10 个公开仓库",
       "metric": "repositories",
       "threshold": 10,
-<<<<<<< HEAD
-      "unlockedAt": "2026-12-07T08:23:44.509Z"
-=======
-      "unlockedAt": "2026-12-07T21:50:30.183Z"
->>>>>>> 61ad54780417768266591db7591226035903fc0a
+      "unlockedAt": "2026-12-08T20:22:34.384Z"
     }
   ],
   "total": 8,
-  "unlockedCount": 4,
+  "unlockedCount": 5,
   "meta": {
-<<<<<<< HEAD
-    "calculatedAt": "2026-12-07T08:23:44.509Z"
-=======
-    "calculatedAt": "2026-12-07T21:50:30.183Z"
->>>>>>> 61ad54780417768266591db7591226035903fc0a
+    "calculatedAt": "2026-12-08T20:22:34.384Z"
   }
 }

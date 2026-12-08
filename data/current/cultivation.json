@@ -1,34 +1,30 @@
 {
   "schemaVersion": 2,
   "cultivation": {
-    "realmId": "foundation",
-    "realmName": "筑基境",
-    "stage": "大圆满",
-    "level": 2,
-    "experience": 2978,
-    "nextLevelExperience": 3000,
-    "progress": 98.9
+    "realmId": "gold-core",
+    "realmName": "金丹境",
+    "stage": "初期",
+    "level": 3,
+    "experience": 3035,
+    "nextLevelExperience": 7000,
+    "progress": 0.9
   },
   "attributes": {
-    "development": 5746,
-    "consistency": 2890,
+    "development": 5756,
+    "consistency": 2898,
     "creation": 2281,
     "influence": 1466,
-    "collaboration": 0
+    "collaboration": 347
   },
   "milestones": {
-    "activeDays": 75,
+    "activeDays": 76,
     "longestStreak": 6,
-    "totalContributions": 312,
+    "totalContributions": 315,
     "totalStars": 25,
     "totalRepositories": 25
   },
   "meta": {
-<<<<<<< HEAD
-    "calculatedAt": "2026-12-07T08:23:44.508Z",
-=======
-    "calculatedAt": "2026-12-07T21:50:30.182Z",
->>>>>>> 61ad54780417768266591db7591226035903fc0a
+    "calculatedAt": "2026-12-08T20:22:34.384Z",
     "formulaVersion": "2.0.0"
   }
 }
