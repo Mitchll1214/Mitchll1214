@@ -7,7 +7,11 @@
       "description": "首次有效贡献",
       "metric": "contributions",
       "threshold": 1,
+<<<<<<< HEAD
       "unlockedAt": "2026-12-07T08:23:44.509Z"
+=======
+      "unlockedAt": "2026-12-07T21:50:30.183Z"
+>>>>>>> 61ad54780417768266591db7591226035903fc0a
     },
     {
       "id": "first-repo",
@@ -15,7 +19,11 @@
       "description": "拥有首个公开仓库",
       "metric": "repositories",
       "threshold": 1,
+<<<<<<< HEAD
       "unlockedAt": "2026-12-07T08:23:44.509Z"
+=======
+      "unlockedAt": "2026-12-07T21:50:30.183Z"
+>>>>>>> 61ad54780417768266591db7591226035903fc0a
     },
     {
       "id": "first-star",
@@ -23,7 +31,11 @@
       "description": "获得首个 Star",
       "metric": "stars",
       "threshold": 1,
+<<<<<<< HEAD
       "unlockedAt": "2026-12-07T08:23:44.509Z"
+=======
+      "unlockedAt": "2026-12-07T21:50:30.183Z"
+>>>>>>> 61ad54780417768266591db7591226035903fc0a
     },
     {
       "id": "ten-repos",
@@ -31,12 +43,20 @@
       "description": "拥有 10 个公开仓库",
       "metric": "repositories",
       "threshold": 10,
+<<<<<<< HEAD
       "unlockedAt": "2026-12-07T08:23:44.509Z"
+=======
+      "unlockedAt": "2026-12-07T21:50:30.183Z"
+>>>>>>> 61ad54780417768266591db7591226035903fc0a
     }
   ],
   "total": 8,
   "unlockedCount": 4,
   "meta": {
+<<<<<<< HEAD
     "calculatedAt": "2026-12-07T08:23:44.509Z"
+=======
+    "calculatedAt": "2026-12-07T21:50:30.183Z"
+>>>>>>> 61ad54780417768266591db7591226035903fc0a
   }
 }

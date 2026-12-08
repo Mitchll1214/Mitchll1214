@@ -24,7 +24,11 @@
     "totalRepositories": 25
   },
   "meta": {
+<<<<<<< HEAD
     "calculatedAt": "2026-12-07T08:23:44.508Z",
+=======
+    "calculatedAt": "2026-12-07T21:50:30.182Z",
+>>>>>>> 61ad54780417768266591db7591226035903fc0a
     "formulaVersion": "2.0.0"
   }
 }

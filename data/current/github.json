@@ -2072,7 +2072,11 @@
     },
     {
       "name": "JavaScript",
+<<<<<<< HEAD
       "bytes": 13096634,
+=======
+      "bytes": 13098088,
+>>>>>>> 61ad54780417768266591db7591226035903fc0a
       "percentage": 28.12
     },
     {
@@ -2177,7 +2181,11 @@
     }
   ],
   "meta": {
+<<<<<<< HEAD
     "fetchedAt": "2026-12-07T08:23:44.257Z",
+=======
+    "fetchedAt": "2026-12-07T21:50:29.872Z",
+>>>>>>> 61ad54780417768266591db7591226035903fc0a
     "status": "success",
     "source": "github-graphql",
     "complete": true,
