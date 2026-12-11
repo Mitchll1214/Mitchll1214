@@ -594,14 +594,6 @@
       "total": 315,
       "daily": [
         {
-          "date": "2025-12-10",
-          "count": 0
-        },
-        {
-          "date": "2025-12-11",
-          "count": 0
-        },
-        {
           "date": "2025-12-12",
           "count": 0
         },
@@ -2052,6 +2044,14 @@
         {
           "date": "2026-12-09",
           "count": 0
+        },
+        {
+          "date": "2026-12-10",
+          "count": 0
+        },
+        {
+          "date": "2026-12-11",
+          "count": 0
         }
       ],
       "period": "rolling-365-days",
@@ -2180,7 +2180,7 @@
     "totalCount": 1
   },
   "meta": {
-    "fetchedAt": "2026-12-09T23:26:01.874Z",
+    "fetchedAt": "2026-12-11T01:31:11.104Z",
     "status": "success",
     "source": "github-graphql",
     "complete": true,
