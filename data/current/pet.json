@@ -6,9 +6,9 @@
     "level": 3,
     "stage": "jade",
     "formName": "青鳞幼龙",
-    "experience": 638,
+    "experience": 673,
     "nextLevelExperience": 1500,
-    "growth": 13.8,
+    "growth": 17.3,
     "asset": "assets/dragons/jade-dragon.svg",
     "mood": "cultivating",
     "unlockedForms": [
@@ -18,6 +18,6 @@
     ]
   },
   "meta": {
-    "calculatedAt": "2026-12-11T01:31:11.396Z"
+    "calculatedAt": "2026-12-12T01:29:03.099Z"
   }
 }

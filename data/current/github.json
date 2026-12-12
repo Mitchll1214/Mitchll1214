@@ -9,12 +9,23 @@
     "following": 0
   },
   "repositories": {
-    "total": 52,
-    "totalCount": 52,
-    "owned": 25,
+    "total": 53,
+    "totalCount": 53,
+    "owned": 26,
     "stars": 25,
     "forks": 1,
     "items": [
+      {
+        "name": "esp32-PartyBox",
+        "fullName": "Mitchll1214/esp32-PartyBox",
+        "description": "几个人连上同一个 Wi-Fi，用手机浏览器打开设备地址，就能开一桌斗地主、跑得快、 炸金花、掼蛋或四川麻将。 没有客户端、没有公网、没有云服务器——一块 ESP32-S3 开发板就是主机。",
+        "url": "https://github.com/Mitchll1214/esp32-PartyBox",
+        "stars": 0,
+        "forks": 0,
+        "updatedAt": "2026-12-11T07:35:43Z",
+        "isFork": false,
+        "primaryLanguage": "C"
+      },
       {
         "name": "farm-advisor",
         "fullName": "Mitchll1214/farm-advisor",
@@ -591,12 +602,8 @@
   },
   "activity": {
     "contributions": {
-      "total": 315,
+      "total": 347,
       "daily": [
-        {
-          "date": "2025-12-12",
-          "count": 0
-        },
         {
           "date": "2025-12-13",
           "count": 0
@@ -2023,19 +2030,19 @@
         },
         {
           "date": "2026-12-04",
-          "count": 0
+          "count": 4
         },
         {
           "date": "2026-12-05",
-          "count": 0
+          "count": 1
         },
         {
           "date": "2026-12-06",
-          "count": 0
+          "count": 5
         },
         {
           "date": "2026-12-07",
-          "count": 10
+          "count": 11
         },
         {
           "date": "2026-12-08",
@@ -2043,14 +2050,18 @@
         },
         {
           "date": "2026-12-09",
-          "count": 0
+          "count": 5
         },
         {
           "date": "2026-12-10",
-          "count": 0
+          "count": 4
         },
         {
           "date": "2026-12-11",
+          "count": 12
+        },
+        {
+          "date": "2026-12-12",
           "count": 0
         }
       ],
@@ -2058,7 +2069,7 @@
       "timezone": "GitHub calendar"
     },
     "contributionBreakdown": {
-      "commits": 284,
+      "commits": 315,
       "pullRequests": 0,
       "issues": 10,
       "reviews": 0
@@ -2068,77 +2079,82 @@
     {
       "name": "TypeScript",
       "bytes": 21805755,
-      "percentage": 46.82
+      "percentage": 45.53
     },
     {
       "name": "JavaScript",
-      "bytes": 13099811,
-      "percentage": 28.13
+      "bytes": 13230973,
+      "percentage": 27.63
     },
     {
       "name": "Go",
       "bytes": 3324371,
-      "percentage": 7.14
+      "percentage": 6.94
     },
     {
       "name": "HTML",
-      "bytes": 2011183,
-      "percentage": 4.32
+      "bytes": 2031652,
+      "percentage": 4.24
     },
     {
       "name": "CSS",
-      "bytes": 1316582,
-      "percentage": 2.83
+      "bytes": 1387274,
+      "percentage": 2.9
     },
     {
       "name": "Swift",
       "bytes": 1119394,
-      "percentage": 2.4
+      "percentage": 2.34
+    },
+    {
+      "name": "C",
+      "bytes": 1095265,
+      "percentage": 2.29
     },
     {
       "name": "Vue",
       "bytes": 960155,
-      "percentage": 2.06
+      "percentage": 2
     },
     {
       "name": "Python",
       "bytes": 893735,
-      "percentage": 1.92
+      "percentage": 1.87
     },
     {
       "name": "Java",
       "bytes": 382170,
-      "percentage": 0.82
+      "percentage": 0.8
     },
     {
       "name": "Astro",
       "bytes": 343483,
-      "percentage": 0.74
+      "percentage": 0.72
     },
     {
       "name": "Shell",
-      "bytes": 304596,
-      "percentage": 0.65
+      "bytes": 305585,
+      "percentage": 0.64
     },
     {
       "name": "PHP",
       "bytes": 295453,
-      "percentage": 0.63
+      "percentage": 0.62
     },
     {
       "name": "Rust",
       "bytes": 245311,
-      "percentage": 0.53
+      "percentage": 0.51
     },
     {
       "name": "EJS",
       "bytes": 158441,
-      "percentage": 0.34
+      "percentage": 0.33
     },
     {
       "name": "PLpgSQL",
       "bytes": 147069,
-      "percentage": 0.32
+      "percentage": 0.31
     },
     {
       "name": "SCSS",
@@ -2161,6 +2177,11 @@
       "percentage": 0.01
     },
     {
+      "name": "CMake",
+      "bytes": 1996,
+      "percentage": 0
+    },
+    {
       "name": "Lua",
       "bytes": 1287,
       "percentage": 0
@@ -2177,10 +2198,10 @@
     }
   ],
   "releases": {
-    "totalCount": 1
+    "totalCount": 6
   },
   "meta": {
-    "fetchedAt": "2026-12-11T01:31:11.104Z",
+    "fetchedAt": "2026-12-12T01:29:02.748Z",
     "status": "success",
     "source": "github-graphql",
     "complete": true,
