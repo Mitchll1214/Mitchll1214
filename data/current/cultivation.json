@@ -5,26 +5,26 @@
     "realmName": "金丹境",
     "stage": "初期",
     "level": 3,
-    "experience": 3179,
+    "experience": 3173,
     "nextLevelExperience": 7000,
-    "progress": 4.5
+    "progress": 4.3
   },
   "attributes": {
-    "development": 5852,
-    "consistency": 2981,
+    "development": 5838,
+    "consistency": 2974,
     "creation": 2307,
     "influence": 1466,
     "collaboration": 973
   },
   "milestones": {
-    "activeDays": 82,
+    "activeDays": 81,
     "longestStreak": 8,
-    "totalContributions": 347,
+    "totalContributions": 342,
     "totalStars": 25,
     "totalRepositories": 26
   },
   "meta": {
-    "calculatedAt": "2026-12-16T18:54:52.385Z",
+    "calculatedAt": "2026-12-17T15:03:02.970Z",
     "formulaVersion": "2.0.0"
   }
 }

@@ -602,12 +602,8 @@
   },
   "activity": {
     "contributions": {
-      "total": 347,
+      "total": 342,
       "daily": [
-        {
-          "date": "2025-12-17",
-          "count": 5
-        },
         {
           "date": "2025-12-18",
           "count": 0
@@ -2063,13 +2059,17 @@
         {
           "date": "2026-12-16",
           "count": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 0
         }
       ],
       "period": "rolling-365-days",
       "timezone": "GitHub calendar"
     },
     "contributionBreakdown": {
-      "commits": 315,
+      "commits": 311,
       "pullRequests": 0,
       "issues": 10,
       "reviews": 0
@@ -2078,93 +2078,93 @@
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 21805755,
-      "percentage": 45.53
+      "bytes": 23840415,
+      "percentage": 46.7
     },
     {
       "name": "JavaScript",
-      "bytes": 13230973,
-      "percentage": 27.63
+      "bytes": 14161992,
+      "percentage": 27.74
     },
     {
       "name": "Go",
       "bytes": 3324371,
-      "percentage": 6.94
+      "percentage": 6.51
     },
     {
       "name": "HTML",
       "bytes": 2031652,
-      "percentage": 4.24
+      "percentage": 3.98
     },
     {
       "name": "CSS",
-      "bytes": 1387274,
-      "percentage": 2.9
+      "bytes": 1411246,
+      "percentage": 2.76
     },
     {
       "name": "Swift",
-      "bytes": 1119394,
-      "percentage": 2.34
+      "bytes": 1217491,
+      "percentage": 2.38
     },
     {
       "name": "C",
       "bytes": 1095265,
-      "percentage": 2.29
+      "percentage": 2.15
     },
     {
       "name": "Vue",
       "bytes": 960155,
-      "percentage": 2
+      "percentage": 1.88
     },
     {
       "name": "Python",
-      "bytes": 893735,
-      "percentage": 1.87
+      "bytes": 922766,
+      "percentage": 1.81
     },
     {
       "name": "Java",
       "bytes": 382170,
-      "percentage": 0.8
+      "percentage": 0.75
     },
     {
       "name": "Astro",
-      "bytes": 343483,
-      "percentage": 0.72
+      "bytes": 332165,
+      "percentage": 0.65
     },
     {
       "name": "Shell",
-      "bytes": 305585,
-      "percentage": 0.64
+      "bytes": 323958,
+      "percentage": 0.63
     },
     {
       "name": "PHP",
       "bytes": 295453,
-      "percentage": 0.62
+      "percentage": 0.58
     },
     {
       "name": "Rust",
-      "bytes": 245311,
-      "percentage": 0.51
+      "bytes": 278132,
+      "percentage": 0.54
     },
     {
       "name": "EJS",
       "bytes": 158441,
-      "percentage": 0.33
+      "percentage": 0.31
     },
     {
       "name": "PLpgSQL",
       "bytes": 147069,
-      "percentage": 0.31
+      "percentage": 0.29
     },
     {
       "name": "SCSS",
       "bytes": 98536,
-      "percentage": 0.21
+      "percentage": 0.19
     },
     {
       "name": "Kotlin",
       "bytes": 32036,
-      "percentage": 0.07
+      "percentage": 0.06
     },
     {
       "name": "Dockerfile",
@@ -2201,7 +2201,7 @@
     "totalCount": 6
   },
   "meta": {
-    "fetchedAt": "2026-12-16T18:54:52.019Z",
+    "fetchedAt": "2026-12-17T15:03:02.664Z",
     "status": "success",
     "source": "github-graphql",
     "complete": true,
