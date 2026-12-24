@@ -7,7 +7,7 @@
       "description": "首次有效贡献",
       "metric": "contributions",
       "threshold": 1,
-      "unlockedAt": "2026-12-23T15:46:23.622Z"
+      "unlockedAt": "2026-12-24T15:40:25.812Z"
     },
     {
       "id": "first-repo",
@@ -15,7 +15,7 @@
       "description": "拥有首个公开仓库",
       "metric": "repositories",
       "threshold": 1,
-      "unlockedAt": "2026-12-23T15:46:23.622Z"
+      "unlockedAt": "2026-12-24T15:40:25.812Z"
     },
     {
       "id": "first-star",
@@ -23,7 +23,7 @@
       "description": "获得首个 Star",
       "metric": "stars",
       "threshold": 1,
-      "unlockedAt": "2026-12-23T15:46:23.622Z"
+      "unlockedAt": "2026-12-24T15:40:25.812Z"
     },
     {
       "id": "streak-7",
@@ -31,7 +31,7 @@
       "description": "最长连续修行达到 7 天",
       "metric": "longestStreak",
       "threshold": 7,
-      "unlockedAt": "2026-12-23T15:46:23.622Z"
+      "unlockedAt": "2026-12-24T15:40:25.812Z"
     },
     {
       "id": "first-release",
@@ -39,7 +39,7 @@
       "description": "发布首个 Release",
       "metric": "releases",
       "threshold": 1,
-      "unlockedAt": "2026-12-23T15:46:23.622Z"
+      "unlockedAt": "2026-12-24T15:40:25.812Z"
     },
     {
       "id": "ten-repos",
@@ -47,12 +47,12 @@
       "description": "拥有 10 个公开仓库",
       "metric": "repositories",
       "threshold": 10,
-      "unlockedAt": "2026-12-23T15:46:23.622Z"
+      "unlockedAt": "2026-12-24T15:40:25.812Z"
     }
   ],
   "total": 8,
   "unlockedCount": 6,
   "meta": {
-    "calculatedAt": "2026-12-23T15:46:23.622Z"
+    "calculatedAt": "2026-12-24T15:40:25.812Z"
   }
 }
