@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "year": 2027,
+  "records": [
+    {
+      "date": "2027-01-01",
+      "contributions": 440,
+      "commits": 409,
+      "stars": 25,
+      "repositories": 54,
+      "releases": 10,
+      "realm": "gold-core",
+      "cultivationExp": 3299,
+      "petStage": "jade"
+    }
+  ]
+}
